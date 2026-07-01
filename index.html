@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Mother's Day, Nanay!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fdf0f3;
+      font-family: 'Lora', serif;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, #fce4ec 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 80% 90%, #f8bbd0 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 50% 50%, #fff9fb 0%, transparent 80%);
+      z-index: 0;
+    }
+
+    /* ── FLOATING PETALS ── */
+    .petal {
+      position: fixed;
+      opacity: 0;
+      animation: fall linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0%   { opacity: 0; transform: translateY(-60px) rotate(0deg); }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* ══════════════════════════════
+       INTRO SCREEN
+    ══════════════════════════════ */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    /* ── ENVELOPE ── */
+    .envelope-wrap {
+      position: relative;
+      width: 220px;
+      height: 160px;
+      cursor: pointer;
+      perspective: 600px;
+      animation: envDrop 0.9s 0.3s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes envDrop {
+      from { opacity: 0; transform: scale(0.5) translateY(-40px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Envelope body */
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #fce4ec 60%, #f8bbd0);
+      border-radius: 6px 6px 10px 10px;
+      box-shadow: 0 8px 32px rgba(192,54,90,0.18), 0 2px 8px rgba(192,54,90,0.10);
+      overflow: hidden;
+    }
+
+    /* Bottom V fold */
+    .env-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      width: 0; height: 0;
+      margin: auto;
+      border-style: solid;
+      border-width: 0 110px 72px 110px;
+      border-color: transparent transparent #f4a8c0 transparent;
+      z-index: 1;
+    }
+    /* Left flap */
+    .env-left {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 80px 0 0 110px;
+      border-color: transparent transparent transparent #f9c8d8;
+      z-index: 1;
+    }
+    /* Right flap */
+    .env-right {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 80px 110px 0 0;
+      border-color: transparent #f9c8d8 transparent transparent;
+      z-index: 1;
+    }
+
+    /* Top flap — rotates open via rotateX */
+    .env-flap-wrap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 88px;          /* visible height of flap triangle */
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(.4,0,.2,1);
+      z-index: 4;
+    }
+    .envelope-wrap.open .env-flap-wrap {
+      transform: rotateX(-180deg);
+    }
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      width: 0; height: 0;
+      margin: auto;
+      border-style: solid;
+      border-width: 88px 110px 0 110px;
+      border-color: #f48fb1 transparent transparent transparent;
+      backface-visibility: hidden;
+    }
+    /* back face of flap (visible when flipped) */
+    .env-flap-back {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      width: 0; height: 0;
+      margin: auto;
+      border-style: solid;
+      border-width: 88px 110px 0 110px;
+      border-color: #fce4ec transparent transparent transparent;
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+    }
+
+    /* Heart seal */
+    .env-seal {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.6rem;
+      z-index: 5;
+      transition: opacity 0.25s 0.2s;
+      filter: drop-shadow(0 2px 4px rgba(192,54,90,0.3));
+      pointer-events: none;
+    }
+    .envelope-wrap.open .env-seal { opacity: 0; }
+
+    /* Letter card rising out */
+    .env-letter {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: 160px;
+      height: 108px;
+      background: white;
+      border-radius: 6px;
+      box-shado
